@@ -29,6 +29,7 @@ const skills = {
   typescript: {
     id: "c65ed2cc-1ce0-4db3-9e57-2b2431a21c37",
     name: "TypeScript",
+    core: true,
     color: "#3178c6",
     icon: "simple-icons:typescript",
     categories: [categories.frontend, categories.backend],
@@ -44,6 +45,7 @@ const skills = {
   nuxtjs: {
     id: "d6300cc9-23d4-4568-bc47-f02a09f1d29f",
     name: "Nuxt.js",
+    core: true,
     color: "#00dc82",
     icon: "simple-icons:nuxtdotjs",
     categories: [categories.frontend],
@@ -66,6 +68,7 @@ const skills = {
   laravel: {
     id: "f7636061-b0ff-4314-9b29-258ffb2868d0",
     name: "Laravel",
+    core: true,
     color: "#ff2d20",
     icon: "simple-icons:laravel",
     categories: [categories.backend],
@@ -80,6 +83,7 @@ const skills = {
   nodejs: {
     id: "91f734d9-3aa5-43b3-abda-eb740de09af4",
     name: "Node.js",
+    core: true,
     color: "#5fa04e",
     icon: "simple-icons:nodedotjs",
     categories: [categories.backend],
