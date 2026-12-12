@@ -53,7 +53,7 @@ export const mockMatchMedia = () => {
 export const createMockSkill = (overrides = {}) => ({
   id: 'test-id',
   name: 'Test Skill',
-  score: 85,
+  core: true,
   color: '#ff0000',
   icon: 'test-icon',
   categories: ['Frontend'] as const,

@@ -75,7 +75,7 @@ export const mockSkills: Skill[] = [
   {
     id: "1",
     name: "HTML",
-    score: 95,
+    core: true,
     color: "#e34f26",
     icon: "devicon:html5",
   },
@@ -188,7 +188,7 @@ export const mockSkillsData: Record<string, Skill> = {
   html: {
     id: "18636b66-f793-421e-b8ee-c07c45110a8e",
     name: "HTML",
-    score: 100,
+    core: true,
     color: "#e34f26",
     icon: "simple-icons:html5",
   },
@@ -284,7 +284,7 @@ export const mountWithVuetify = <T>(
 export const createMockSkill = (overrides = {}) => ({
   id: 'test-id',
   name: 'Test Skill',
-  score: 85,
+  core: true,
   color: '#ff0000',
   icon: 'test-icon',
   ...overrides,

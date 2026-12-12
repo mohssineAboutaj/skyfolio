@@ -31,7 +31,6 @@ describe('Skills Data Validation', () => {
       expect(htmlSkill).toMatchObject({
         id: expect.any(String),
         name: 'HTML',
-        score: expect.any(Number),
         color: expect.any(String),
         icon: expect.any(String),
         categories: expect.any(Array),
@@ -43,7 +42,6 @@ describe('Skills Data Validation', () => {
       expect(cssSkill).toMatchObject({
         id: expect.any(String),
         name: 'CSS',
-        score: expect.any(Number),
         color: expect.any(String),
         icon: expect.any(String),
       })
@@ -54,7 +52,6 @@ describe('Skills Data Validation', () => {
       expect(vueSkill).toMatchObject({
         id: expect.any(String),
         name: 'vuejs',
-        score: expect.any(Number),
         color: expect.any(String),
         icon: expect.any(String),
       })
@@ -62,12 +59,10 @@ describe('Skills Data Validation', () => {
   })
 
   describe('Skill Properties Validation', () => {
-    it('should have valid score values (0-100)', () => {
+    it('should only use a boolean core flag when present', () => {
       const skills = Object.values(mockSkillsData)
       skills.forEach(skill => {
-        expect(skill.score).toBeGreaterThanOrEqual(0)
-        expect(skill.score).toBeLessThanOrEqual(100)
-        expect(Number.isInteger(skill.score)).toBe(true)
+        if (skill.core !== undefined) expect(typeof skill.core).toBe('boolean')
       })
     })
 
@@ -104,7 +99,6 @@ describe('Skills Data Validation', () => {
       skills.forEach(skill => {
         expect(typeof skill.id).toBe('string')
         expect(typeof skill.name).toBe('string')
-        expect(typeof skill.score).toBe('number')
         expect(typeof skill.color).toBe('string')
         expect(typeof skill.icon).toBe('string')
         expect(Array.isArray(skill.categories)).toBe(true)
@@ -134,15 +128,10 @@ describe('Skills Data Validation', () => {
       expect(skillNames.some(name => name.includes('vue') || name.includes('react'))).toBe(true)
     })
 
-    it('should have skills with varying proficiency levels', () => {
+    it('should have both core and non-core skills', () => {
       const skills = Object.values(mockSkillsData)
-      const scores = skills.map(s => s.score)
-
-      // Should have some high proficiency skills (90+)
-      expect(scores.some(score => score >= 90)).toBe(true)
-
-      // Should have some medium proficiency skills (50-89) or high proficiency (90+)
-      expect(scores.some(score => score >= 50)).toBe(true)
+      expect(skills.some(s => s.core)).toBe(true)
+      expect(skills.some(s => !s.core)).toBe(true)
     })
   })
 }) 
