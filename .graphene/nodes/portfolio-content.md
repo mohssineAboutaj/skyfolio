@@ -1,0 +1,26 @@
+---
+type: subsystem
+summary: Static data files + Pinia stores feeding home sections, projects list/detail pages, and the jsPDF resume generator
+entry_points:
+  - data/projects.data.ts
+  - stores/projects.ts
+  - pages/projects/[slug].vue
+  - pages/projects/index.vue
+  - utils/portfolioSeo.ts
+  - composables/useResumePDF.ts
+covers:
+  - data/**
+  - stores/**
+  - pages/**
+  - components/*Component.vue
+  - components/ProjectPreviewCard.vue
+  - composables/useResumePDF.ts
+  - utils/statistics.ts
+  - utils/portfolioSeo.ts
+  - types/general.ts
+last_commit: 7a62e83
+---
+
+- Statistics are fetched at build time: StatisticsComponent uses useAsyncData('portfolio-statistics') so values land in _payload.json and visitors never call GitHub/WakaTime. Fetchers in composables/StatisticsCompasables.ts return null on any failure (8s timeout) and the card is then omitted. Optional runtimeConfig.githubToken (env NUXT_GITHUB_TOKEN) authenticates the GitHub call. Numbers only refresh on redeploy. The lines stat is labelled 'Estimated Lines of Code' (hours x 150) by user choice. Birth date field was removed from AboutInfo; phone is intentionally kept but only used in the resume PDF. <!-- id:daa0 -->
+- (PR #28, branch fix/seo-static-rendering-404) Projects pages render fully at build time: index.vue derives the filtered list via computed in setup; [slug].vue throws createError({statusCode:404, fatal:true}) for unknown slugs and sets per-project og:image/og:url plus BreadcrumbList and CreativeWork schema (buildProjectSchema/absoluteSiteUrl in utils/portfolioSeo.ts). Branches cut from master before #28 merges still have the old onMounted list and pages/404.vue. <!-- id:d8c0 -->
+- (PR #32) GitHub/WakaTime fetchers moved from composables/StatisticsCompasables.ts to utils/statistics.ts; tests now at tests/unit/utils/statistics.test.ts (real) and tests/unit/utils/statisticsMockApi.test.ts (mock-only, slated for removal in #26). <!-- id:63c3 -->

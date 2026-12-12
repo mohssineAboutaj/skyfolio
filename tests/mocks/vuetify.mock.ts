@@ -1,12 +1,15 @@
 import { vi } from 'vitest'
 
+// The mock objects are built in vi.hoisted so the hoisted vi.mock factories
+// below can use them (a hoisted value cannot be exported directly).
+const { mockVuetify, mockVuetifyComponents, mockVuetifyDirectives } = vi.hoisted(() => ({
 // Mock Vuetify main
-export const mockVuetify = {
+mockVuetify: {
   createVuetify: vi.fn(() => ({})),
-}
+},
 
 // Mock Vuetify components
-export const mockVuetifyComponents = {
+mockVuetifyComponents: {
   VCard: {
     name: 'VCard',
     template: '<div class="v-card"><slot /></div>',
@@ -47,17 +50,22 @@ export const mockVuetifyComponents = {
     template: '<div class="v-skeleton-loader"></div>',
     props: ['type'],
   },
-}
+},
 
 // Mock Vuetify directives
-export const mockVuetifyDirectives = {
+mockVuetifyDirectives: {
   Ripple: { name: 'Ripple' },
   ClickOutside: { name: 'ClickOutside' },
-}
+},
+}))
 
-// Setup Vuetify mocks
-export const setupVuetifyMocks = () => {
-  vi.mock('vuetify', () => mockVuetify)
-  vi.mock('vuetify/components', () => mockVuetifyComponents)
-  vi.mock('vuetify/directives', () => mockVuetifyDirectives)
-} 
+export { mockVuetify, mockVuetifyComponents, mockVuetifyDirectives }
+
+// vi.mock is hoisted, so it must live at module top level (Vitest 5 rejects
+// nested calls). Importing this module is what registers the mocks.
+vi.mock('vuetify', () => mockVuetify)
+vi.mock('vuetify/components', () => mockVuetifyComponents)
+vi.mock('vuetify/directives', () => mockVuetifyDirectives)
+
+// Kept for existing call sites; the mocks are registered on import.
+export const setupVuetifyMocks = () => {} 
