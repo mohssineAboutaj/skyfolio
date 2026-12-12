@@ -369,6 +369,13 @@ const skills = {
     icon: "simple-icons:sqlite",
     categories: [categories.backend],
   },
+  supabase: {
+    id: "d6901255-6987-4fac-b1fc-ba8976093cce",
+    name: "Supabase",
+    color: "#3fcf8e",
+    icon: "simple-icons:supabase",
+    categories: [categories.backend],
+  },
   pug: {
     id: "8c944bce-f151-4a87-a512-f102337ee0d9",
     name: "Pug",

@@ -22,6 +22,7 @@ const categores = {
   education: "Education",
   recruitment: "Recruitment",
   ai: "AI (Artificial Intelligence)",
+  finance: "Finance",
 }
 
 export default categores
