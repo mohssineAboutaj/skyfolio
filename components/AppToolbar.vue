@@ -5,11 +5,9 @@ const {
   activeLink,
   showHomeBtn,
   showToolbarLinks,
-  isGeneratingPDF,
   toggleDrawer,
   goToTarget,
   goToContacts,
-  handleDownloadResume,
 } = useAppShell()
 </script>
 
@@ -43,16 +41,6 @@ const {
         <v-tab data-magnetic hide-slider @click="goToContacts">
           <v-icon>mdi-handshake</v-icon>
           Hire me
-        </v-tab>
-        <v-tab
-          :loading="isGeneratingPDF"
-          :disabled="isGeneratingPDF"
-          data-magnetic
-          hide-slider
-          @click="handleDownloadResume"
-        >
-          <v-icon>mdi-download</v-icon>
-          Resume
         </v-tab>
       </v-tabs>
     </v-toolbar-items>

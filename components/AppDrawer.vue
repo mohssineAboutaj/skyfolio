@@ -6,10 +6,8 @@ const {
   socials,
   links,
   drawerAvatar,
-  isGeneratingPDF,
   goToTarget,
   goToContacts,
-  handleDownloadResume,
 } = useAppShell()
 </script>
 
@@ -69,20 +67,6 @@ const {
         title="Hire me"
         @click="goToContacts"
       ></v-list-item>
-      <v-list-item
-        prepend-icon="mdi-download"
-        title="Download Resume"
-        :disabled="isGeneratingPDF"
-        @click="handleDownloadResume"
-      >
-        <template v-slot:append v-if="isGeneratingPDF">
-          <v-progress-circular
-            indeterminate
-            size="20"
-            color="primary"
-          ></v-progress-circular>
-        </template>
-      </v-list-item>
     </v-list>
   </v-navigation-drawer>
 </template>
