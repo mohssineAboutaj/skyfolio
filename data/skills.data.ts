@@ -498,6 +498,14 @@ const skills = {
     icon: "simple-icons:gitlab",
     categories: [categories.tools],
   },
+  vscode: {
+    id: "c960f3e0-a159-4dcb-9d96-ce5bde062506",
+    name: "VS Code",
+    score: 90,
+    color: "#007acc",
+    icon: "simple-icons:visualstudiocode",
+    categories: [categories.tools],
+  },
   // AI tools
   cursor: {
     id: "c0a1b2d3-e4f5-6789-abcd-ef0123456789",
@@ -509,7 +517,7 @@ const skills = {
   },
   openai: {
     id: "d1b2c3d4-e5f6-7890-bcde-f01234567890",
-    name: "OpenAI / ChatGPT",
+    name: "OpenAI (ChatGPT / Codex)",
     score: 80,
     color: "#412991",
     icon: "simple-icons:openai",
@@ -523,12 +531,12 @@ const skills = {
     icon: "simple-icons:githubcopilot",
     categories: [categories.ai],
   },
-  codex: {
-    id: "f3d4e5f6-a7b8-9012-def0-123456789012",
-    name: "Codex",
-    score: 75,
-    color: "#412991",
-    icon: "simple-icons:openai",
+  claudecode: {
+    id: "eb3f715b-f162-4bde-a808-bd4b55f61935",
+    name: "Claude Code",
+    score: 85,
+    color: "#d97757",
+    icon: "simple-icons:claudecode",
     categories: [categories.ai],
   },
 } satisfies Record<string, Skill>
