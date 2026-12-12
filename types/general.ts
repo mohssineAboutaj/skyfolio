@@ -107,7 +107,8 @@ export interface Skill {
   id: string
   name: string
   color: string
-  score: number
+  /** Shown in the "Core stack" tab and listed first in the resume. */
+  core?: boolean
   icon: string
   categories: SkillCategory[]
 }

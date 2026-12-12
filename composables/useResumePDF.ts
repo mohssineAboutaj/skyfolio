@@ -182,8 +182,11 @@ export const useResumePDF = () => {
     // ─── SKILLS ───
     if (skills.length > 0) {
       section("Skills")
-      const skillNames = [...skills]
-        .sort((a, b) => b.score - a.score)
+      // Core stack first, then the rest, each in data-file order
+      const skillNames = [
+        ...skills.filter((s) => s.core),
+        ...skills.filter((s) => !s.core),
+      ]
         .map((s) => s.name)
         .filter(Boolean)
       // Comma-separated keyword line — ATS-friendly

@@ -229,54 +229,6 @@ export function useGsap() {
   }
 
   /**
-   * Animate skill progress values from 0 → score when the section enters view.
-   */
-  function animateScores(
-    trigger: Element | string | { $el?: unknown } | null,
-    scores: number[],
-    onUpdate: (index: number, value: number) => void,
-    options: { duration?: number; stagger?: number } = {},
-  ) {
-    if (!import.meta.client) return
-
-    if (reducedMotion || !trigger) {
-      scores.forEach((score, i) => onUpdate(i, score))
-      return
-    }
-
-    const { duration = 0.8, stagger = 0.06 } = options
-
-    run(() => {
-      const triggerEl = resolveEl(trigger)
-
-      if (!triggerEl) {
-        scores.forEach((score, i) => onUpdate(i, score))
-        return
-      }
-
-      scores.forEach((_, i) => onUpdate(i, 0))
-
-      ScrollTrigger.create({
-        trigger: triggerEl,
-        start: getScrollStart(),
-        once: true,
-        onEnter: () => {
-          scores.forEach((score, i) => {
-            const proxy = { val: 0 }
-            gsap.to(proxy, {
-              val: score,
-              duration,
-              delay: i * stagger,
-              ease: "power2.out",
-              onUpdate: () => onUpdate(i, Math.round(proxy.val)),
-            })
-          })
-        },
-      })
-    })
-  }
-
-  /**
    * Soft magnetic pull toward the cursor on hover (desktop).
    * Uses event delegation so dynamically mounted CTAs are covered.
    */
@@ -551,7 +503,6 @@ export function useGsap() {
     revealSection,
     countUp,
     playHeroEntrance,
-    animateScores,
     bindMagnetic,
     bindMagneticAll,
     bindSpotlight,

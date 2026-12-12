@@ -38,17 +38,14 @@ describe('SkillsComponent Unit Tests', () => {
       mockSkills.forEach(skill => {
         expect(skill).toHaveProperty('id')
         expect(skill).toHaveProperty('name')
-        expect(skill).toHaveProperty('score')
         expect(skill).toHaveProperty('color')
         expect(skill).toHaveProperty('icon')
       })
     })
 
-    it('should have valid score values', () => {
+    it('should only use a boolean core flag when present', () => {
       mockSkills.forEach(skill => {
-        expect(skill.score).toBeGreaterThan(0)
-        expect(skill.score).toBeLessThanOrEqual(100)
-        expect(typeof skill.score).toBe('number')
+        if (skill.core !== undefined) expect(typeof skill.core).toBe('boolean')
       })
     })
 
@@ -119,25 +116,9 @@ describe('SkillsComponent Unit Tests', () => {
   })
 
   describe('Data Processing Logic', () => {
-    it('should calculate average proficiency correctly', () => {
-      const total = mockSkills.reduce((sum, skill) => sum + skill.score, 0)
-      const average = Math.round(total / mockSkills.length)
-
-      expect(average).toBeGreaterThan(0)
-      expect(average).toBeLessThanOrEqual(100)
-      expect(typeof average).toBe('number')
-    })
-
-    it('should count mastered technologies correctly', () => {
-      const mastered = mockSkills.filter(skill => skill.score >= 90).length
-
-      expect(mastered).toBeGreaterThanOrEqual(0)
-      expect(typeof mastered).toBe('number')
-    })
-
-    it('should validate skill score ranges', () => {
-      const validScores = mockSkills.every(skill => skill.score >= 0 && skill.score <= 100)
-      expect(validScores).toBe(true)
+    it('should have core and non-core skills', () => {
+      expect(mockSkills.some(skill => skill.core)).toBe(true)
+      expect(mockSkills.some(skill => !skill.core)).toBe(true)
     })
   })
 }) 

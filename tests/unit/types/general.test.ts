@@ -395,7 +395,7 @@ describe('Type Definitions Validation', () => {
         id: "1",
         name: "Vue.js",
         color: "#41B883",
-        score: 90,
+        core: true,
         icon: "devicon:vuejs",
         categories: ["Frontend"],
       }
@@ -404,7 +404,7 @@ describe('Type Definitions Validation', () => {
         id: expect.any(String),
         name: expect.any(String),
         color: expect.any(String),
-        score: expect.any(Number),
+        core: true,
         icon: expect.any(String),
         categories: expect.any(Array),
       })
@@ -415,7 +415,7 @@ describe('Type Definitions Validation', () => {
         id: "1",
         name: "Vue.js",
         color: "#41B883",
-        score: 90,
+        core: true,
         icon: "devicon:vuejs",
         categories: ["Frontend"],
       }
@@ -423,7 +423,7 @@ describe('Type Definitions Validation', () => {
       expect(typeof skill.id).toBe('string')
       expect(typeof skill.name).toBe('string')
       expect(typeof skill.color).toBe('string')
-      expect(typeof skill.score).toBe('number')
+      expect(typeof skill.core).toBe('boolean')
       expect(typeof skill.icon).toBe('string')
     })
   })
@@ -480,8 +480,8 @@ describe('Type Definitions Validation', () => {
       ]
 
       const skills: Skill[] = [
-        { id: "1", name: "Vue.js", color: "#41B883", score: 90, icon: "devicon:vuejs", categories: ["Frontend"] },
-        { id: "2", name: "React", color: "#61DAFB", score: 85, icon: "devicon:react", categories: ["Frontend"] },
+        { id: "1", name: "Vue.js", color: "#41B883", core: true, icon: "devicon:vuejs", categories: ["Frontend"] },
+        { id: "2", name: "React", color: "#61DAFB", core: true, icon: "devicon:react", categories: ["Frontend"] },
       ]
 
       expect(Array.isArray(links)).toBe(true)

@@ -38,7 +38,7 @@ vi.mock('~/stores/skills', () => ({
       {
         id: '1',
         name: 'HTML',
-        score: 95,
+        core: true,
         color: '#e34f26',
         icon: 'devicon:html5',
         categories: [skillCategories.frontend],
@@ -46,7 +46,7 @@ vi.mock('~/stores/skills', () => ({
       {
         id: '2',
         name: 'CSS',
-        score: 90,
+        core: true,
         color: '#264de4',
         icon: 'devicon:css3',
         categories: [skillCategories.frontend],
@@ -57,7 +57,7 @@ vi.mock('~/stores/skills', () => ({
         {
           id: '1',
           name: 'HTML',
-          score: 95,
+          core: true,
           color: '#e34f26',
           icon: 'devicon:html5',
           categories: [skillCategories.frontend],
@@ -65,13 +65,13 @@ vi.mock('~/stores/skills', () => ({
         {
           id: '2',
           name: 'CSS',
-          score: 90,
+          core: true,
           color: '#264de4',
           icon: 'devicon:css3',
           categories: [skillCategories.frontend],
         },
       ]
-      if (tab === 'top') return all.filter((s) => s.score >= 85)
+      if (tab === 'top') return all.filter((s) => s.core)
       if (tab === 'all') return all
       if (tab in skillsTab) {
         const label = skillsTab[tab as keyof typeof skillsTab]

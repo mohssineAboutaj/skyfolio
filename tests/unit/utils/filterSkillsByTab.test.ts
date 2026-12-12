@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest"
 import skills from "~/data/skills.data"
 import { skillCategories, skillsTab } from "~/data/skillsTab.data"
 import { filterSkillsByTab } from "~/utils/filterSkillsByTab"
-import { scoreToStars } from "~/utils/scoreToStars"
+import type { Skill } from "~/types/general"
 
 describe("skillsTab data", () => {
   it("includes top, all, and category tabs including testing", () => {
@@ -18,14 +18,12 @@ describe("skillsTab data", () => {
 })
 
 describe("filterSkillsByTab", () => {
-  const all = Object.values(skills)
+  const all: Skill[] = Object.values(skills)
 
-  it("returns only 5-star skills for top", () => {
+  it("returns only core skills for top, in data order", () => {
     const top = filterSkillsByTab(all, "top")
     expect(top.length).toBeGreaterThan(0)
-    top.forEach((skill) => {
-      expect(scoreToStars(skill.score)).toBe(5)
-    })
+    expect(top).toEqual(all.filter((skill) => skill.core))
   })
 
   it("returns all skills for all", () => {

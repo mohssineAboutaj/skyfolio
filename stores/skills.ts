@@ -7,7 +7,7 @@ import { filterSkillsByTab } from "~/utils/filterSkillsByTab"
 export const useSkillsStore = defineStore("skills", {
   state: () => ({ skills }),
   getters: {
-    getAll: (state) => Object.values(state.skills),
+    getAll: (state): Skill[] => Object.values(state.skills),
     getTabs: () => skillsTab,
     getByTab:
       (state) =>
