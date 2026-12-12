@@ -12,7 +12,7 @@ export default defineConfig({
     css: true,
     deps: {
       optimizer: {
-        web: {
+        client: {
           include: ['vuetify'],
         },
       },
