@@ -8,6 +8,7 @@ const { getFeatured } = useContactStore()
 const { scrollToSection } = useScrollToSection()
 const { playHeroEntrance, bindSpotlight } = useGsap()
 const { optimize } = useOptimizedImage()
+const { isGeneratingPDF, handleDownloadResume } = useAppShell()
 
 const user = computed(() => getInfo)
 const contacts = computed(() => getFeatured)
@@ -165,6 +166,20 @@ function goToContacts() {
                 @click="goToContacts"
               >
                 Hire me
+              </v-btn>
+            </v-col>
+            <v-col cols="auto" data-hero-social data-magnetic>
+              <v-btn
+                color="secondary"
+                variant="outlined"
+                prepend-icon="mdi-download"
+                title="Download resume (PDF)"
+                aria-label="Download resume"
+                :loading="isGeneratingPDF"
+                :disabled="isGeneratingPDF"
+                @click="handleDownloadResume"
+              >
+                Resume
               </v-btn>
             </v-col>
           </v-row>

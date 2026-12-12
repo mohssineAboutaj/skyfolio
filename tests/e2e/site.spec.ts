@@ -46,12 +46,14 @@ test.describe("home page", () => {
       .toBeLessThanOrEqual(toolbarHeight + 2)
   })
 
-  test("downloads the resume PDF", async ({ page, isMobile }) => {
-    test.skip(isMobile, "the toolbar Resume tab is desktop only")
+  test("downloads the resume PDF from the hero", async ({ page }) => {
     await page.goto("/")
 
     const downloadPromise = page.waitForEvent("download")
-    await page.locator(".v-toolbar .v-tab", { hasText: "Resume" }).click()
+    await page
+      .locator("#home")
+      .getByRole("button", { name: "Download resume" })
+      .click()
     const download = await downloadPromise
 
     expect(download.suggestedFilename()).toMatch(/^Resume_.+\.pdf$/)
