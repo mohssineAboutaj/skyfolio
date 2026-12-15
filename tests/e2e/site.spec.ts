@@ -72,6 +72,12 @@ test.describe("home page", () => {
     expect(errors).toEqual([])
   })
 
+  test("experience role links to its project", async ({ page }) => {
+    await page.goto("/")
+    await page.getByRole("link", { name: "View Flowxtra project" }).click()
+    await expect(page).toHaveURL(/\/projects\/flowxtra$/)
+  })
+
   test("about tabs keep visible labels at the md breakpoint", async ({
     page,
     isMobile,

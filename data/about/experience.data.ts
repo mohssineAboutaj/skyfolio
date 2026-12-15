@@ -18,6 +18,7 @@ const experiences: AboutExperience[] = [
     id: "exp-die-berater",
     title: "Backend Developer",
     company: "die Berater",
+    projectSlug: "die-berater-workspace",
     location: "Remote",
     period: "Jun 2024 – Jul 2025",
     stack: ["Node.js", "Real-time messaging", "Security"],
@@ -30,6 +31,7 @@ const experiences: AboutExperience[] = [
     id: "exp-flowxtra",
     title: "Backend Developer",
     company: "Flowxtra",
+    projectSlug: "flowxtra",
     location: "Remote",
     period: "Mar 2025 – May 2025",
     stack: [
@@ -51,6 +53,7 @@ const experiences: AboutExperience[] = [
     id: "exp-fity",
     title: "Full-Stack Developer",
     company: "Fity",
+    projectSlug: "fity",
     location: "Remote",
     period: "Oct 2022 – Jan 2025",
     stack: ["Vue.js", "Laravel", "Web apps"],

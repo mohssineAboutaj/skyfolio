@@ -71,6 +71,8 @@ export interface AboutExperience {
   period: string
   stack?: string[]
   bullets: string[]
+  /** Slug of the matching visible project, for the "View project" link. */
+  projectSlug?: string
 }
 
 export interface Statistic {
