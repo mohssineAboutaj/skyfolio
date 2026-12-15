@@ -25,7 +25,7 @@ const {
 
     <v-toolbar-title class="font-weight-bold">{{ title }}</v-toolbar-title>
 
-    <v-toolbar-items v-if="showToolbarLinks" class="hidden-sm-and-down">
+    <v-toolbar-items v-if="showToolbarLinks" class="hidden-md-and-down">
       <v-tabs v-model="activeLink" align-tabs="center" stacked>
         <v-tab
           v-for="link in links"

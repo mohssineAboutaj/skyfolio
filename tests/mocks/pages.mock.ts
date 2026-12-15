@@ -8,6 +8,7 @@ export const mockHomePageComponents = {
   statisticsComponent: true,
   servicesComponent: true,
   skillsComponent: true,
+  experienceComponent: true,
   projectsComponent: true,
   contactsComponent: true,
 }
@@ -147,7 +148,7 @@ export const mockNavigationData = {
 // Page Structure Mocks
 export const mockPageStructure = {
   home: {
-    components: ['HeaderComponent', 'AboutComponent', 'StatisticsComponent', 'ServicesComponent', 'SkillsComponent', 'ProjectsComponent', 'ContactsComponent'],
+    components: ['HeaderComponent', 'AboutComponent', 'StatisticsComponent', 'ServicesComponent', 'SkillsComponent', 'ExperienceComponent', 'ProjectsComponent', 'ContactsComponent'],
     layout: 'v-container',
   },
   projects: {

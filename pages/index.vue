@@ -20,6 +20,8 @@ useSeoMeta({
 
       <SkillsComponent />
 
+      <ExperienceComponent />
+
       <ProjectsComponent />
 
       <ContactsComponent />

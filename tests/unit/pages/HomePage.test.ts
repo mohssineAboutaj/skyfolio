@@ -25,6 +25,7 @@ describe('HomePage Unit Tests', () => {
         'StatisticsComponent',
         'ServicesComponent',
         'SkillsComponent',
+        'ExperienceComponent',
         'ProjectsComponent',
         'ContactsComponent'
       ]
@@ -35,7 +36,7 @@ describe('HomePage Unit Tests', () => {
     })
 
     it('should have correct component count', () => {
-      expect(mockPageStructure.home.components.length).toBe(7)
+      expect(mockPageStructure.home.components.length).toBe(8)
     })
   })
 
@@ -81,8 +82,9 @@ describe('HomePage Unit Tests', () => {
       expect(components[2]).toBe('StatisticsComponent')
       expect(components[3]).toBe('ServicesComponent')
       expect(components[4]).toBe('SkillsComponent')
-      expect(components[5]).toBe('ProjectsComponent')
-      expect(components[6]).toBe('ContactsComponent')
+      expect(components[5]).toBe('ExperienceComponent')
+      expect(components[6]).toBe('ProjectsComponent')
+      expect(components[7]).toBe('ContactsComponent')
     })
   })
 
