@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { getPeriodDuration, isCurrentPeriod } from "~/utils/experiencePeriod"
 
-// Roles visible before "Show all"; the rest stay in the HTML, hidden.
-const INITIAL_COUNT = 3
-
 const { getBySlug } = useProjectsStore()
 const experiences = useExperiencesStore().getAll.map((job) => ({
   ...job,
@@ -13,19 +10,7 @@ const experiences = useExperiencesStore().getAll.map((job) => ({
     .join(" · "),
   projects: (job.projectSlugs ?? []).flatMap((slug) => getBySlug(slug) ?? []),
 }))
-const { revealSection, ScrollTrigger } = useGsap()
-const { scrollToSection } = useScrollToSection()
-
-const expanded = ref(false)
-const hasMore = experiences.length > INITIAL_COUNT
-
-async function toggleExpanded() {
-  expanded.value = !expanded.value
-  await nextTick()
-  // Sections below moved, so their reveal positions must be recalculated
-  ScrollTrigger.refresh()
-  if (!expanded.value) scrollToSection("#experience")
-}
+const { revealSection } = useGsap()
 
 onMounted(() => {
   revealSection("#experience", { childSelector: "[data-animate-child]" })
@@ -44,15 +29,13 @@ onMounted(() => {
   >
     <v-card-text>
       <v-timeline
-        id="experience-list"
         side="end"
         align="start"
         density="compact"
         truncate-line="both"
       >
         <v-timeline-item
-          v-for="(job, index) in experiences"
-          v-show="expanded || index < INITIAL_COUNT"
+          v-for="job in experiences"
           :key="job.id"
           size="small"
           width="100%"
@@ -145,19 +128,6 @@ onMounted(() => {
           </v-card>
         </v-timeline-item>
       </v-timeline>
-
-      <div v-if="hasMore" class="text-center mt-6">
-        <v-btn
-          variant="tonal"
-          color="secondary"
-          :append-icon="expanded ? 'mdi-chevron-up' : 'mdi-chevron-down'"
-          :aria-expanded="expanded"
-          aria-controls="experience-list"
-          @click="toggleExpanded"
-        >
-          {{ expanded ? "Show less" : `Show all ${experiences.length} roles` }}
-        </v-btn>
-      </div>
     </v-card-text>
   </v-card>
 </template>

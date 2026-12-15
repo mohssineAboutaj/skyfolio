@@ -2,38 +2,28 @@ import skills from "./skills.data"
 import type { Experience } from "../types/general"
 
 /**
- * Current role first, then by end date, newest first.
+ * By start date, newest first.
  * Dates come from GitHub activity / confirmed client work. Keep the text and
  * stack in line with the linked projects in projects.data.ts.
  */
 const experiences: Experience[] = [
   {
-    id: "exp-freelance",
-    title: "Freelance Full-Stack Developer",
-    company: "Independent",
-    location: "Remote / Marrakech",
-    period: "2018 – Present",
+    id: "exp-flowxtra",
+    title: "Backend Developer",
+    company: "Flowxtra",
+    location: "Remote",
+    period: "Mar 2025 – May 2025",
     stack: [
+      skills.php.name,
       skills.laravel.name,
-      skills.filamentphp.name,
-      skills.vuejs.name,
-      skills.nuxtjs.name,
+      skills.mysql.name,
       skills.nodejs.name,
-      skills.typescript.name,
-      skills.tailwindcss.name,
     ],
     bullets: [
-      "Built Laravel and Filament platforms: an e-commerce store with a custom PC configurator, accommodation and guest check-in management, and travel requests with driver profiles and approvals.",
-      "Built Vue and Nuxt front ends, including an invoicing and client-management app and an animated NFT landing page.",
-      "Owned end-to-end delivery: UI, APIs, integrations, and deployment.",
+      "Integrated Google Meet, Zoom, Jitsi, Canva, Discord notifications, and Sentry monitoring into an AI recruitment platform.",
+      "Wrote the API documentation used in the team's development workflow.",
     ],
-    projectSlugs: [
-      "digitalmania",
-      "checkinpro-web",
-      "me-travel",
-      "fatura",
-      "argons",
-    ],
+    projectSlugs: ["flowxtra"],
   },
   {
     id: "exp-die-berater",
@@ -56,22 +46,21 @@ const experiences: Experience[] = [
     projectSlugs: ["die-berater-workspace"],
   },
   {
-    id: "exp-flowxtra",
-    title: "Backend Developer",
-    company: "Flowxtra",
+    id: "exp-koooralive",
+    title: "Full-Stack Developer",
+    company: "Koooralive",
     location: "Remote",
-    period: "Mar 2025 – May 2025",
+    period: "Dec 2023 – Aug 2024",
     stack: [
       skills.php.name,
       skills.laravel.name,
-      skills.mysql.name,
-      skills.nodejs.name,
+      skills.filamentphp.name,
+      skills.tailwindcss.name,
+      skills.javascript.name,
     ],
     bullets: [
-      "Integrated Google Meet, Zoom, Jitsi, Canva, Discord notifications, and Sentry monitoring into an AI recruitment platform.",
-      "Wrote the API documentation used in the team's development workflow.",
+      "Built a football platform with live match listings and video streaming, managed from a Filament admin panel.",
     ],
-    projectSlugs: ["flowxtra"],
   },
   {
     id: "exp-fity",
@@ -95,23 +84,6 @@ const experiences: Experience[] = [
     projectSlugs: ["fity"],
   },
   {
-    id: "exp-koooralive",
-    title: "Full-Stack Developer",
-    company: "Koooralive",
-    location: "Remote",
-    period: "Dec 2023 – Aug 2024",
-    stack: [
-      skills.php.name,
-      skills.laravel.name,
-      skills.filamentphp.name,
-      skills.tailwindcss.name,
-      skills.javascript.name,
-    ],
-    bullets: [
-      "Built a football platform with live match listings and video streaming, managed from a Filament admin panel.",
-    ],
-  },
-  {
     id: "exp-hunterwind",
     title: "Full-Stack Developer",
     company: "Hunterwind",
@@ -129,6 +101,36 @@ const experiences: Experience[] = [
     bullets: [
       "Built a Laravel platform that analyses Shopify stores for targeting and competitor research.",
       "Built a Node.js and Express API that collects ad library data for it.",
+    ],
+  },
+  {
+    id: "exp-freelance",
+    title: "Freelance Full-Stack Developer",
+    company: "Independent",
+    location: "Remote / Marrakech",
+    period: "2018 – Present",
+    stack: [
+      skills.laravel.name,
+      skills.filamentphp.name,
+      skills.vuejs.name,
+      skills.nuxtjs.name,
+      skills.vuetify.name,
+      skills.nodejs.name,
+      skills.typescript.name,
+      skills.tailwindcss.name,
+    ],
+    bullets: [
+      "Built Laravel and Filament platforms: an e-commerce store with a custom PC configurator, accommodation and guest check-in management, and travel requests with driver profiles and approvals.",
+      "Built Vue and Nuxt front ends, including an invoicing and client-management app and an animated NFT landing page.",
+      "Built the Agendaline admin dashboard in Vue, Vuetify, and Firebase, with meetings, user management, and phone and email login (2021).",
+      "Owned end-to-end delivery: UI, APIs, integrations, and deployment.",
+    ],
+    projectSlugs: [
+      "digitalmania",
+      "checkinpro-web",
+      "me-travel",
+      "fatura",
+      "argons",
     ],
   },
 ]

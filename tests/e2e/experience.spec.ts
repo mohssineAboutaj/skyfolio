@@ -9,22 +9,16 @@ test.describe("experience section", () => {
     for (const job of experiences) expect(markup).toContain(job.company)
   })
 
-  test("expands and collapses", async ({ page }) => {
+  test("shows every role without errors", async ({ page }) => {
     const errors: string[] = []
     page.on("pageerror", (error) => errors.push(error.message))
     await page.goto("/")
 
     const section = page.locator("#experience")
-    const roles = section.locator("article:visible")
     await section.scrollIntoViewIfNeeded()
-    await expect(roles).toHaveCount(3)
-
-    await section.getByRole("button", { name: /Show all/ }).click()
-    await expect(roles).toHaveCount(experiences.length)
-
-    await section.getByRole("button", { name: "Show less" }).click()
-    await expect(roles).toHaveCount(3)
-    await expect(section).toBeInViewport()
+    await expect(section.locator("article:visible")).toHaveCount(
+      experiences.length,
+    )
     expect(errors).toEqual([])
   })
 

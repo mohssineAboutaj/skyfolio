@@ -4,10 +4,10 @@ import projects from "~/data/projects.data"
 import skills from "~/data/skills.data"
 import { getPeriodDuration, isCurrentPeriod } from "~/utils/experiencePeriod"
 
-/** "Jul 2025" -> sortable number; ongoing roles sort first. */
-function endOf(period: string) {
-  if (isCurrentPeriod(period)) return Infinity
-  return Date.parse(`1 ${period.split("–")[1]!.trim()}`)
+/** "Jun 2024 – …" or "2018 – …" as a sortable timestamp. */
+function startOf(period: string) {
+  const start = period.split("–")[0]!.trim()
+  return Date.parse(/^\d{4}$/.test(start) ? `1 Jan ${start}` : `1 ${start}`)
 }
 
 describe("experiences data", () => {
@@ -27,9 +27,10 @@ describe("experiences data", () => {
     }
   })
 
-  it("is ordered by end date, newest first", () => {
-    const ends = experiences.map((e) => endOf(e.period))
-    expect(ends).toEqual([...ends].sort((a, b) => b - a))
+  it("is ordered by start date, newest first", () => {
+    const starts = experiences.map((e) => startOf(e.period))
+    expect(starts).not.toContain(NaN)
+    expect(starts).toEqual([...starts].sort((a, b) => b - a))
   })
 
   it("lists only technologies from the skills data", () => {
