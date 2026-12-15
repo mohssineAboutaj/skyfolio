@@ -29,3 +29,11 @@ export function getPeriodDuration(period: string): string | null {
     .filter(Boolean)
     .join(" ")
 }
+
+/** Ongoing roles first, otherwise keeping the given order. */
+export function currentFirst<T extends { period: string }>(roles: T[]): T[] {
+  return [
+    ...roles.filter((role) => isCurrentPeriod(role.period)),
+    ...roles.filter((role) => !isCurrentPeriod(role.period)),
+  ]
+}

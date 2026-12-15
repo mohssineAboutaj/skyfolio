@@ -62,17 +62,19 @@ export interface AboutCertification {
   year: number
 }
 
-export interface AboutExperience {
+export interface Experience {
   id: string
   title: string
   company: string
+  /** Set when the company was a freelance client. */
+  engagement?: "Freelance"
   location?: string
   /** Display period, e.g. "Mar 2025 – May 2025" */
   period: string
   stack?: string[]
   bullets: string[]
-  /** Slug of the matching visible project, for the "View project" link. */
-  projectSlug?: string
+  /** Slugs of the visible projects behind this role, shown as links. */
+  projectSlugs?: string[]
 }
 
 export interface Statistic {

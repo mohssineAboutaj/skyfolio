@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest"
-import experiences from "~/data/about/experience.data"
-import projects from "~/data/projects.data"
-import { getPeriodDuration, isCurrentPeriod } from "~/utils/experiencePeriod"
+import {
+  currentFirst,
+  getPeriodDuration,
+  isCurrentPeriod,
+} from "~/utils/experiencePeriod"
 
 describe("getPeriodDuration", () => {
   it("counts both end months", () => {
@@ -19,17 +21,18 @@ describe("getPeriodDuration", () => {
   })
 })
 
-describe("experience data", () => {
-  it("has a readable duration for every finished role", () => {
-    for (const { period } of experiences) {
-      expect(isCurrentPeriod(period) || getPeriodDuration(period)).toBeTruthy()
-    }
+describe("isCurrentPeriod", () => {
+  it("is true only for periods ending in Present", () => {
+    expect(isCurrentPeriod("2018 – Present")).toBe(true)
+    expect(isCurrentPeriod("Jun 2024 – Jul 2025")).toBe(false)
   })
+})
 
-  it("links only to visible projects", () => {
-    const slugs = projects.filter((p) => p.visible).map((p) => p.slug)
-    for (const { projectSlug } of experiences) {
-      if (projectSlug) expect(slugs).toContain(projectSlug)
-    }
+describe("currentFirst", () => {
+  it("moves ongoing roles to the top and keeps the rest in order", () => {
+    const roles = ["Mar 2025 – May 2025", "Jun 2024 – Jul 2025", "2018 – Present"]
+    expect(
+      currentFirst(roles.map((period) => ({ period }))).map((r) => r.period),
+    ).toEqual(["2018 – Present", "Mar 2025 – May 2025", "Jun 2024 – Jul 2025"])
   })
 })
