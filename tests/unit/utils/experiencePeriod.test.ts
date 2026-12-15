@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest"
-import { getPeriodDuration, isCurrentPeriod } from "~/utils/experiencePeriod"
+import {
+  currentFirst,
+  getPeriodDuration,
+  isCurrentPeriod,
+} from "~/utils/experiencePeriod"
 
 describe("getPeriodDuration", () => {
   it("counts both end months", () => {
@@ -21,5 +25,14 @@ describe("isCurrentPeriod", () => {
   it("is true only for periods ending in Present", () => {
     expect(isCurrentPeriod("2018 – Present")).toBe(true)
     expect(isCurrentPeriod("Jun 2024 – Jul 2025")).toBe(false)
+  })
+})
+
+describe("currentFirst", () => {
+  it("moves ongoing roles to the top and keeps the rest in order", () => {
+    const roles = ["Mar 2025 – May 2025", "Jun 2024 – Jul 2025", "2018 – Present"]
+    expect(
+      currentFirst(roles.map((period) => ({ period }))).map((r) => r.period),
+    ).toEqual(["2018 – Present", "Mar 2025 – May 2025", "Jun 2024 – Jul 2025"])
   })
 })

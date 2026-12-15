@@ -3,6 +3,7 @@ import type { Experience } from "../types/general"
 
 /**
  * By start date, newest first.
+ * Client projects that are not public are described without their names.
  * Dates come from GitHub activity / confirmed client work. Keep the text and
  * stack in line with the linked projects in projects.data.ts.
  */
@@ -121,12 +122,15 @@ const experiences: Experience[] = [
       skills.nodejs.name,
       skills.typescript.name,
       skills.tailwindcss.name,
+      skills.firebase.name,
+      skills.flutter.name,
     ],
     bullets: [
-      "Built Laravel and Filament platforms: an e-commerce store with a custom PC configurator, accommodation and guest check-in management, and travel requests with driver profiles and approvals.",
-      "Built Vue and Nuxt front ends, including an invoicing and client-management app and an animated NFT landing page.",
-      "Built the Agendaline admin dashboard in Vue, Vuetify, and Firebase, with meetings, user management, and phone and email login (2021).",
-      "Owned end-to-end delivery: UI, APIs, integrations, and deployment.",
+      "2026: Contributed a staff API with two-factor sign-in to a car-rental SaaS, and store subscription checks to a Flutter and Laravel recipe app.",
+      "2023 – 2026: Built Laravel and Filament platforms: an e-commerce store with a custom PC configurator, accommodation and guest check-in management, and travel requests with driver profiles and approvals.",
+      "2022: Built a Laravel and Filament store with order tracking, and an animated NFT landing page in Vue.",
+      "2021: Built a money and USDT management app and an invoicing app in Laravel and Nuxt, and the Agendaline admin dashboard in Vue, Vuetify, and Firebase.",
+      "2020: Built a Vue admin panel for managing companies, jobs, and orders.",
     ],
     projectSlugs: [
       "digitalmania",
