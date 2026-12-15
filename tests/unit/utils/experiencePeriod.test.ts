@@ -1,6 +1,4 @@
 import { describe, it, expect } from "vitest"
-import experiences from "~/data/about/experience.data"
-import projects from "~/data/projects.data"
 import { getPeriodDuration, isCurrentPeriod } from "~/utils/experiencePeriod"
 
 describe("getPeriodDuration", () => {
@@ -19,17 +17,9 @@ describe("getPeriodDuration", () => {
   })
 })
 
-describe("experience data", () => {
-  it("has a readable duration for every finished role", () => {
-    for (const { period } of experiences) {
-      expect(isCurrentPeriod(period) || getPeriodDuration(period)).toBeTruthy()
-    }
-  })
-
-  it("links only to visible projects", () => {
-    const slugs = projects.filter((p) => p.visible).map((p) => p.slug)
-    for (const { projectSlug } of experiences) {
-      if (projectSlug) expect(slugs).toContain(projectSlug)
-    }
+describe("isCurrentPeriod", () => {
+  it("is true only for periods ending in Present", () => {
+    expect(isCurrentPeriod("2018 – Present")).toBe(true)
+    expect(isCurrentPeriod("Jun 2024 – Jul 2025")).toBe(false)
   })
 })

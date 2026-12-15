@@ -40,7 +40,7 @@ export const useResumePDF = () => {
     const { jsPDF } = await import("jspdf")
 
     const info = aboutStore.getInfo
-    const experiences = aboutStore.getExperiences
+    const experiences = useExperiencesStore().getAll
     const educations = aboutStore.getEducations
     const certifications = aboutStore.getCertifications
     const projects = pickProjects(projectsStore.getAll())
@@ -199,7 +199,12 @@ export const useResumePDF = () => {
       experiences.forEach((job) => {
         ensureSpace(24)
         writeLines(job.title, { size: 11, bold: true, after: 1.5 })
-        const companyLine = [job.company, job.location, job.period]
+        const companyLine = [
+          job.company,
+          job.engagement,
+          job.location,
+          job.period,
+        ]
           .filter(Boolean)
           .join(" | ")
         writeLines(companyLine, { size: 9, color: muted, after: 2 })

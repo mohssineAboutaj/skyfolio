@@ -4,13 +4,14 @@ import { getPeriodDuration, isCurrentPeriod } from "~/utils/experiencePeriod"
 // Roles visible before "Show all"; the rest stay in the HTML, hidden.
 const INITIAL_COUNT = 3
 
-const { getExperiences } = useAboutInfoStore()
-const experiences = getExperiences.map((job) => ({
+const { getBySlug } = useProjectsStore()
+const experiences = useExperiencesStore().getAll.map((job) => ({
   ...job,
   isCurrent: isCurrentPeriod(job.period),
-  meta: [job.period, getPeriodDuration(job.period), job.location]
+  details: [getPeriodDuration(job.period), job.engagement, job.location]
     .filter(Boolean)
     .join(" · "),
+  projects: (job.projectSlugs ?? []).flatMap((slug) => getBySlug(slug) ?? []),
 }))
 const { revealSection, ScrollTrigger } = useGsap()
 const { scrollToSection } = useScrollToSection()
@@ -62,74 +63,85 @@ onMounted(() => {
           <v-card
             tag="article"
             variant="text"
-            max-width="72ch"
             rounded="0"
             class="elevation-0"
             data-animate-child
           >
-            <v-card-item class="pa-0">
-              <v-card-title tag="h3" class="job-title text-wrap pa-0">
-                {{ job.title }}
-                <span class="text-secondary">
-                  · <span class="text-no-wrap">{{ job.company }}</span>
-                </span>
+            <v-row no-gutters>
+              <v-col cols="12" md="3" class="pe-md-6 mb-1">
+                <div class="text-body-1 font-weight-bold">
+                  {{ job.period }}
+                </div>
+                <div class="text-body-2 text-medium-emphasis">
+                  {{ job.details }}
+                </div>
                 <v-chip
                   v-if="job.isCurrent"
                   color="success"
                   size="x-small"
-                  class="ml-2"
+                  class="mt-1"
                 >
                   Current
                 </v-chip>
-              </v-card-title>
-              <v-card-subtitle class="job-meta text-wrap pa-0">
-                {{ job.meta }}
-              </v-card-subtitle>
-            </v-card-item>
+              </v-col>
 
-            <v-list density="compact" bg-color="transparent" class="py-2">
-              <v-list-item
-                v-for="(bullet, idx) in job.bullets"
-                :key="`${job.id}-b-${idx}`"
-                class="job-bullet px-0"
-                min-height="0"
-                prepend-gap="12"
-              >
-                <template #prepend>
-                  <v-icon
-                    icon="mdi-check"
+              <v-col cols="12" md="9">
+                <v-card-title tag="h3" class="job-title text-wrap pa-0">
+                  {{ job.title }}
+                </v-card-title>
+                <v-card-subtitle class="job-company text-secondary pa-0">
+                  {{ job.company }}
+                </v-card-subtitle>
+
+                <v-list density="compact" bg-color="transparent" class="py-2">
+                  <v-list-item
+                    v-for="(bullet, idx) in job.bullets"
+                    :key="`${job.id}-b-${idx}`"
+                    class="job-bullet px-0"
+                    min-height="0"
+                    prepend-gap="12"
+                  >
+                    <template #prepend>
+                      <v-icon
+                        icon="mdi-check"
+                        size="small"
+                        color="secondary"
+                      />
+                    </template>
+                    {{ bullet }}
+                  </v-list-item>
+                </v-list>
+
+                <div v-if="job.stack?.length" class="d-flex flex-wrap ga-1">
+                  <v-chip
+                    v-for="tech in job.stack"
+                    :key="`${job.id}-${tech}`"
                     size="small"
+                    variant="tonal"
+                  >
+                    {{ tech }}
+                  </v-chip>
+                </div>
+
+                <div
+                  v-if="job.projects.length"
+                  class="d-flex flex-wrap ga-1 mt-2 ml-n2"
+                >
+                  <v-btn
+                    v-for="project in job.projects"
+                    :key="project.id"
+                    :to="`/projects/${project.slug}`"
+                    variant="text"
                     color="secondary"
-                  />
-                </template>
-                {{ bullet }}
-              </v-list-item>
-            </v-list>
-
-            <div v-if="job.stack?.length" class="d-flex flex-wrap ga-1">
-              <v-chip
-                v-for="tech in job.stack"
-                :key="`${job.id}-${tech}`"
-                size="small"
-                variant="tonal"
-              >
-                {{ tech }}
-              </v-chip>
-            </div>
-
-            <v-card-actions v-if="job.projectSlug" class="px-0 pb-0 mt-1">
-              <v-btn
-                :to="`/projects/${job.projectSlug}`"
-                :aria-label="`View ${job.company} project`"
-                variant="text"
-                color="secondary"
-                size="small"
-                class="px-2 ml-n2"
-                append-icon="mdi-arrow-right"
-              >
-                View project
-              </v-btn>
-            </v-card-actions>
+                    size="small"
+                    class="px-2"
+                    append-icon="mdi-arrow-right"
+                  >
+                    {{ project.title }}
+                  </v-btn>
+                </div>
+              </v-col>
+            </v-row>
           </v-card>
         </v-timeline-item>
       </v-timeline>
@@ -154,12 +166,12 @@ onMounted(() => {
 /* Undo the global VCardTitle / VCardSubtitle defaults (vuetify.config.ts),
    which are utility classes and so can only be overridden with !important */
 .job-title {
-  margin-bottom: 4px !important;
-  text-transform: none !important; /* "die Berater" is lowercase */
+  margin-bottom: 0 !important;
 }
 
-.job-meta {
+.job-company {
   margin-bottom: 0 !important;
+  opacity: 1;
 }
 
 .job-bullet :deep(.v-list-item__prepend) {

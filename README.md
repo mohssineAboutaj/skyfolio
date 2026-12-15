@@ -69,7 +69,8 @@ A modern, responsive portfolio website built with Vue.js, Nuxt.js, and Vuetify. 
 
 - **Header**: Navigation with smooth scrolling and mobile menu
 - **Hero Section**: Eye-catching introduction with typewriter effect
-- **About**: Personal information, experience, education, and certifications
+- **About**: Personal information, education, and certifications
+- **Experience**: Work history, with links to the related projects
 - **Skills**: Grouped skill chips (core stack and categories)
 - **Projects**: Portfolio showcase with filtering and detailed views
 - **Services**: Professional services offered
