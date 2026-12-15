@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const { bindMagneticAll } = useGsap()
-const { watchRouteTitle } = useAppShell()
 
 let cleanupMagnetic = () => {}
 
@@ -13,8 +12,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   cleanupMagnetic()
 })
-
-watchRouteTitle()
 </script>
 
 <template>

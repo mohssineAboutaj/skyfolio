@@ -3,7 +3,6 @@ import { portfolioSiteDescription } from "~/utils/portfolioSeo"
 
 // store
 const projectsStore = useProjectsStore()
-const { updateTitle } = useSettingsStore()
 
 useSeoMeta({
   title: "Projects",
@@ -29,8 +28,6 @@ const visibleProjects = computed(() => {
   if (activeType.value === ALL) return all
   return all.filter((project) => project.types.includes(activeType.value))
 })
-
-updateTitle(title)
 </script>
 
 <template>

@@ -1,6 +1,6 @@
-import { storeToRefs } from "pinia"
 import navLinks from "~/data/navLinks.data"
 import type { Link } from "~/types/general"
+import { getToolbarTitle } from "~/utils/toolbarTitle"
 
 /**
  * Shared state and actions for the app chrome (toolbar + drawer).
@@ -16,8 +16,7 @@ export function useAppShell() {
   const isGeneratingPDF = useState("app-shell:generating-pdf", () => false)
   const activeLink = useState<string | null>("app-shell:active-link", () => null)
 
-  const settingsStore = useSettingsStore()
-  const { title } = storeToRefs(settingsStore)
+  const title = computed(() => getToolbarTitle(route.path))
   const aboutStore = useAboutInfoStore()
   const contactStore = useContactStore()
   const { generatePDF } = useResumePDF()
@@ -76,16 +75,6 @@ export function useAppShell() {
     }
   }
 
-  /** Reset the toolbar title when returning home. Call once from app.vue. */
-  function watchRouteTitle() {
-    watch(
-      () => route.path,
-      (path) => {
-        if (path === "/") settingsStore.resetTitle()
-      },
-    )
-  }
-
   return {
     drawer,
     isGeneratingPDF,
@@ -101,6 +90,5 @@ export function useAppShell() {
     goToTarget,
     goToContacts,
     handleDownloadResume,
-    watchRouteTitle,
   }
 }

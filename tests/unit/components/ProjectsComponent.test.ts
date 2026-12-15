@@ -158,12 +158,12 @@ describe('ProjectsComponent Unit Tests', () => {
           1280: { slidesPerView: 3, spaceBetween: 30 },
           1920: { slidesPerView: 5, spaceBetween: 40 },
         },
-        autoplay: { delay: 2500 },
+        'autoplay-delay': 2500,
       }
 
       expect(swiperOptions).toBeDefined()
       expect(swiperOptions.slidesPerView).toBe(1)
-      expect(swiperOptions.autoplay.delay).toBe(2500)
+      expect(swiperOptions['autoplay-delay']).toBe(2500)
     })
 
     it('should have responsive breakpoints', () => {
