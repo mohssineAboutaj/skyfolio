@@ -5,6 +5,14 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Local `netlify dev`: serves the site with the Netlify Image CDN, so project
+# images load (they are blank in plain `npm run dev`). Nuxt runs behind it.
+[dev]
+  framework = "#custom"
+  command = "npm run dev -- --port 1996"
+  targetPort = 1996
+  port = 1995
+
 # Explicit production context (deployed from the `release` branch)
 [context.production]
   command = "npm run generate"

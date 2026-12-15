@@ -17,6 +17,8 @@ const projectRoutes = projects
 export default defineNuxtConfig({
   devtools: { enabled: process.env.NODE_ENV !== "production" },
 
+  devServer: { port: 1995 },
+
   // Enable SSG (Static Site Generation) - generates static HTML files
   ssr: true,
 
