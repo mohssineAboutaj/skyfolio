@@ -132,11 +132,6 @@ export const mockRouter = {
   push: vi.fn(),
 }
 
-// Settings Store Mock
-export const mockSettingsStore = {
-  updateTitle: vi.fn(),
-}
-
 // Navigation Mocks
 export const mockNavigationData = {
   homePath: '/',

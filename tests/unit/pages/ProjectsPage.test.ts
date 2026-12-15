@@ -18,13 +18,6 @@ vi.mock('~/stores/projects', () => ({
   useProjectsStore: () => mockProjectsStore,
 }))
 
-// Mock the settings store
-vi.mock('~/stores/settings', () => ({
-  useSettingsStore: () => ({
-    updateTitle: vi.fn(),
-  }),
-}))
-
 // Mock CSS imports
 vi.mock('*.css', () => ({}))
 

@@ -58,18 +58,6 @@ export const mockContactsStore = {
   getContactById: vi.fn((id: string) => mockContactsData.find(c => c.id === id)),
 }
 
-// Settings Store Mock
-export const mockSettingsStore = {
-  title: mockAboutInfoData.fullName,
-  getTitle: vi.fn(() => mockAboutInfoData.fullName),
-  updateTitle: vi.fn((title: string) => {
-    mockSettingsStore.title = title
-  }),
-  resetTitle: vi.fn(() => {
-    mockSettingsStore.title = mockAboutInfoData.fullName
-  }),
-}
-
 // Store mocks for testing
 export const mockStores = {
   about: mockAboutStore,
@@ -77,5 +65,4 @@ export const mockStores = {
   skills: mockSkillsStore,
   services: mockServicesStore,
   contacts: mockContactsStore,
-  settings: mockSettingsStore,
 } 

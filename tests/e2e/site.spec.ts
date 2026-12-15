@@ -149,3 +149,29 @@ test.describe("not found", () => {
     })
   }
 })
+
+test.describe("hydration", () => {
+  const pages = [
+    { path: "/", title: info.fullName },
+    { path: "/projects", title: "Projects" },
+    { path: `/projects/${sampleProject.slug}`, title: sampleProject.title },
+  ]
+
+  for (const { path, title } of pages) {
+    test(`${path} hydrates without mismatches`, async ({ page, request }) => {
+      const mismatches: string[] = []
+      page.on("console", (message) => {
+        if (/hydration/i.test(message.text())) mismatches.push(message.text())
+      })
+
+      const html = await (await request.get(path)).text()
+      const toolbar = html.slice(html.indexOf("v-toolbar-title"))
+      expect(toolbar.slice(0, 300)).toContain(title)
+
+      await page.goto(path, { waitUntil: "load" })
+      await expect(page.locator(".v-toolbar-title")).toHaveText(title)
+      await page.waitForTimeout(1000)
+      expect(mismatches).toEqual([])
+    })
+  }
+})

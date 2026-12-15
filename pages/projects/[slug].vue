@@ -8,7 +8,6 @@ import {
 
 // store
 const { getBySlug } = useProjectsStore()
-const { updateTitle } = useSettingsStore()
 const { gsap, reducedMotion, getScrollStart, ScrollTrigger } = useGsap()
 
 // route
@@ -37,7 +36,6 @@ const breadcrumbItems = [
   { title: "Projects", disabled: false, to: "/projects" },
   { title, disabled: true },
 ]
-updateTitle(title)
 
 const galleryRef = ref<HTMLElement | null>(null)
 const mainSwiperRef = ref(null)

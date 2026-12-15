@@ -13,7 +13,8 @@ const swiperOptions = {
     [thresholds.value.lg]: { slidesPerView: 3, spaceBetween: 30 },
     [thresholds.value.xl]: { slidesPerView: 5, spaceBetween: 40 },
   },
-  autoplay: { delay: 2500 },
+  // An attribute, not an `autoplay` object: the server cannot render objects
+  "autoplay-delay": 2500,
 }
 
 const projects = computed(() => getFeatured())

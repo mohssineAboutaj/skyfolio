@@ -6,7 +6,6 @@ import {
   mockProjectsStore,
   mockRoute,
   mockRouter,
-  mockSettingsStore,
   mockPageStructure,
   mockNavigationData
 } from '~/tests/mocks/pages.mock'
@@ -20,11 +19,6 @@ setupNuxtMocks()
 // Mock the projects store
 vi.mock('~/stores/projects', () => ({
   useProjectsStore: () => mockProjectsStore,
-}))
-
-// Mock the settings store
-vi.mock('~/stores/settings', () => ({
-  useSettingsStore: () => mockSettingsStore,
 }))
 
 // Mock Nuxt composables
@@ -129,11 +123,6 @@ describe('ProjectDetailPage Unit Tests', () => {
     it('should handle non-existent project', () => {
       const project = mockProjectsStore.getBySlug('non-existent')
       expect(project).toBeUndefined()
-    })
-
-    it('should update page title', () => {
-      expect(mockSettingsStore.updateTitle).toBeDefined()
-      expect(typeof mockSettingsStore.updateTitle).toBe('function')
     })
   })
 
