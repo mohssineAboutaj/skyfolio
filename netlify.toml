@@ -20,11 +20,9 @@
 [context.production.environment]
   NODE_VERSION = "22"
 
-# Long-cache hashed Nuxt assets
-[[headers]]
-  for = "/_nuxt/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+# Do not add a long-cache rule for /_nuxt/* here. The build already generates one
+# (.output/public/_headers), and here it would also apply to `netlify dev`, where
+# cached styles get reused as scripts and pages crash.
 
 # Keep HTML fresh so releases are visible promptly
 [[headers]]
