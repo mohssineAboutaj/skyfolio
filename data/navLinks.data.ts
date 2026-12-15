@@ -23,6 +23,12 @@ const navLinks: Link[] = [
     targetId: "#skills",
   },
   {
+    icon: "mdi-briefcase",
+    title: "Experience",
+    value: "experience",
+    targetId: "#experience",
+  },
+  {
     icon: "mdi-folder-multiple",
     title: "Projects",
     value: "projects",

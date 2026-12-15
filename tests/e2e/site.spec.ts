@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import info from "../../data/about/info.data"
+import experiences from "../../data/about/experience.data"
 import projects from "../../data/projects.data"
 
 const visibleProjects = projects.filter((p) => p.visible)
@@ -44,6 +45,50 @@ test.describe("home page", () => {
           .evaluate((el) => Math.round(el.getBoundingClientRect().top)),
       )
       .toBeLessThanOrEqual(toolbarHeight + 2)
+  })
+
+  test("every role is part of the prerendered HTML", async ({ request }) => {
+    const html = await (await request.get("/")).text()
+    // Check before the payload script, so only rendered markup counts
+    const markup = html.slice(0, html.indexOf("__NUXT_DATA__"))
+    for (const job of experiences) expect(markup).toContain(job.company)
+  })
+
+  test("experience section expands and collapses", async ({ page }) => {
+    const errors = trackPageErrors(page)
+    await page.goto("/")
+
+    const section = page.locator("#experience")
+    const roles = section.locator("article:visible")
+    await section.scrollIntoViewIfNeeded()
+    await expect(roles).toHaveCount(3)
+
+    await section.getByRole("button", { name: /Show all/ }).click()
+    await expect(roles).toHaveCount(experiences.length)
+
+    await section.getByRole("button", { name: "Show less" }).click()
+    await expect(roles).toHaveCount(3)
+    await expect(section).toBeInViewport()
+    expect(errors).toEqual([])
+  })
+
+  test("experience role links to its project", async ({ page }) => {
+    await page.goto("/")
+    await page.getByRole("link", { name: "View Flowxtra project" }).click()
+    await expect(page).toHaveURL(/\/projects\/flowxtra$/)
+  })
+
+  test("about tabs keep visible labels at the md breakpoint", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "sets its own desktop viewport")
+    await page.setViewportSize({ width: 1024, height: 800 })
+    await page.goto("/")
+    const about = page.locator("#about")
+    for (const label of ["Information", "Education", "Certificates"]) {
+      await expect(about.locator(".v-tab").getByText(label)).toBeVisible()
+    }
   })
 
   test("downloads the resume PDF from the hero", async ({ page }) => {
