@@ -89,6 +89,10 @@ const { instance: thumbsSwiper } = useSwiper(thumbsSwiperRef, {
   slideToClickedSlide: true,
 })
 
+// One box for every slide and thumbnail, whatever the image format. It also
+// reserves the space before the images load.
+const galleryAspectRatio = 4 / 3
+
 const { optimize } = useOptimizedImage()
 
 function optimizedGallerySrc(src: string | undefined, height: number) {
@@ -140,9 +144,8 @@ onMounted(async () => {
                 v-if="hasSingleImage"
                 :src="optimizedGallerySrc(project.imgs[0], 400)"
                 :alt="`${title} screenshot`"
-                max-height="400"
-                cover
-                class="rounded-lg"
+                :aspect-ratio="galleryAspectRatio"
+                class="rounded-lg bg-surface-light"
               />
 
               <!-- Swiper gallery only when there are multiple images -->
@@ -159,8 +162,8 @@ onMounted(async () => {
                     <v-img
                       :src="optimizedGallerySrc(image, 400)"
                       :alt="`${title} screenshot ${n + 1} of ${imageCount}`"
-                      max-height="400"
-                      cover
+                      :aspect-ratio="galleryAspectRatio"
+                      class="bg-surface-light"
                     />
                   </swiper-slide>
                 </swiper-container>
@@ -177,7 +180,7 @@ onMounted(async () => {
                     <v-img
                       :src="optimizedGallerySrc(image, 100)"
                       alt=""
-                      max-height="100"
+                      :aspect-ratio="galleryAspectRatio"
                       cover
                     />
                   </swiper-slide>
