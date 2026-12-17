@@ -128,6 +128,35 @@ test.describe("projects", () => {
     expect(errors).toEqual([])
   })
 
+  test("gallery slides and thumbnails keep one size", async ({ page }) => {
+    // Doyon mixes a landscape cover with portrait screenshots. The Netlify
+    // image service is not available here, so serve the original files.
+    await page.route("**/.netlify/images**", async (route) => {
+      const source = new URL(route.request().url()).searchParams.get("url")!
+      const { pathname } = new URL(source, "http://localhost")
+      await route.fulfill({ path: `public${decodeURIComponent(pathname)}` })
+    })
+    await page.goto("/projects/doyon", { waitUntil: "load" })
+
+    for (const gallery of [".main-gallery", ".nav-gallery"]) {
+      const images = page.locator(`${gallery} .v-img`)
+      await expect(images.first()).toBeVisible()
+      await expect(
+        page.locator(`${gallery} .v-img__img`).nth(1),
+      ).toBeVisible()
+
+      const sizes = await images.evaluateAll((elements) =>
+        elements.map((el) => {
+          const { width, height } = el.getBoundingClientRect()
+          return { width: Math.round(width), height: Math.round(height) }
+        }),
+      )
+      expect(sizes.length).toBeGreaterThan(1)
+      expect(sizes[0]!.height).toBeGreaterThan(0)
+      for (const size of sizes) expect(size).toEqual(sizes[0])
+    }
+  })
+
   test("clicking a card opens the project page", async ({ page }) => {
     await page.goto("/projects")
     await page.locator(".project-card").first().click()
