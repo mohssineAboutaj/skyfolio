@@ -25,12 +25,13 @@ describe("Projects Store", () => {
 
     it("excludes types with no visible projects", () => {
       const store = useProjectsStore()
+      const unusedTypes = store.getProjectsTypes.filter(
+        (type) => !store.getVisible.some((p) => p.types.includes(type)),
+      )
 
-      if (!store.getProjectCountByType(categories.meeting)) {
-        expect(store.getProjectsTypesWithProjects).not.toContain(
-          categories.meeting,
-        )
-      }
+      unusedTypes.forEach((type) => {
+        expect(store.getProjectsTypesWithProjects).not.toContain(type)
+      })
     })
   })
 
@@ -49,7 +50,7 @@ describe("Projects Store", () => {
 
     it("returns zero for unused types", () => {
       const store = useProjectsStore()
-      expect(store.getProjectCountByType(categories.meeting)).toBe(0)
+      expect(store.getProjectCountByType("not-a-type")).toBe(0)
     })
   })
 })

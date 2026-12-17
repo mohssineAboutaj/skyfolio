@@ -346,7 +346,7 @@ const projects: Project[] = [
       "/images/projects/meet-nass/screenshot-4.png",
       "/images/projects/meet-nass/screenshot-5.png",
     ],
-    visible: false,
+    visible: true,
     featured: false,
     types: [categories.meeting, categories.webapp, categories.mobile],
     tech: [
