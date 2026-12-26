@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>MA</title>
+  <circle cx="32" cy="32" r="30" stroke="#1e88e5" stroke-width="4"/>
+  <g transform="translate(7.680 7.300) scale(.76)" stroke-width="7">
+    <path d="M33.500 15h13q7 0 7 7v28M33.500 33h20" stroke="#64b5f6"/>
+    <path d="M10.500 50V22q0-7 7-7h16v35M22 15v23" stroke="#1e88e5"/>
+  </g>
+</svg>
